@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Special Day With Me 🤍</title>
+
+<style>
+body{
+    font-family:'Comic Sans MS', cursive;
+    background: linear-gradient(to bottom,#ffe6f0,#fff);
+    text-align:center;
+    padding-top:60px;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    max-width:420px;
+    margin:auto;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.choice{
+    background:#ffd1e8;
+    display:block;
+    width:80%;
+    margin:10px auto;
+}
+
+.next{
+    background:#ff9ecb;
+}
+
+.no{
+    background:#ddd;
+    position:relative;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* hearts */
+.heart{
+    position:fixed;
+    color:#ff9ecb;
+    font-size:18px;
+    animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh);}
+    100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card page" id="page1">
+<h2>Are you willing to let me steal one full day of your time… just for me?😗</h2>
+<button class="next" onclick="showPage(2)">Yes</button>
+<button class="no" id="noBtn">Gamau</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card page" id="page2" style="display:none;">
+<h3>Pilih tempat makan kita🍜</h3>
+
+<button class="choice" onclick="saveChoice('Makan Udon')">Udon (Rekomendasiku sii ini🙂‍↕️)</button>
+<button class="choice" onclick="saveChoice('Makan Burger')">Burger (Yang udh pernah kita coba ini tuuu)</button>
+<button class="choice" onclick="saveChoice('Makan Gepuk')">Ayam Gepuk Pak Gembus</button>
+
+<button class="next" onclick="showPage(3)">Next ➝</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card page" id="page3" style="display:none;">
+<h3>Pilih aktivitas date 🎀</h3>
+
+<button class="choice" onclick="saveChoice('Pijat + Chikuro')">Photobox + Pijat dikursi pijat + makan Chikuro (Ayam isi saus di qmall yg sering aku ceritain!)</button>
+<button class="choice" onclick="saveChoice('Nonton + Dunkin')">Photobox + Nonton + Beli Donat Dunkin greentea (Yg serig aku ceritain di qmall juga hehe)</button>
+<button class="choice" onclick="saveChoice('Pijat + Baking')">Photobox + Pijat dikursi pijat + Baking cookie cake bareng dikost!</button>
+
+<button class="next" onclick="showPage(4)">Next ➝</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card page" id="page4" style="display:none;">
+<h3>Pilih hari & jam 📅</h3>
+
+<button class="choice" onclick="saveChoice('16 Feb 16.00')">16 Februari jam 16.00</button>
+<button class="choice" onclick="saveChoice('17 Feb 15.00')">17 Februari jam 15.00</button>
+<button class="choice" onclick="saveChoice('18 Feb 15.00')">18 Februari jam 15.00</button>
+
+<button class="next" onclick="showPage(5)">Next ➝</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="card page" id="page5" style="display:none;">
+<h2>Yay!!!🤩🥳😝</h2>
+
+<p>
+Makasih ya udah mau spend waktu spesial ini bareng aku😙🖤.  
+Aku beneran excited buat hari itu😋.
+</p>
+
+<p><b>I can't wait to make sweet memories with you!😼</b></p>
+</div>
+
+<script>
+
+// pindah halaman
+function showPage(num){
+    document.querySelectorAll(".page").forEach(p => p.style.display="none");
+    document.getElementById("page"+num).style.display="block";
+}
+
+// simpan pilihan
+function saveChoice(choice){
+    console.log("Dipilih:",choice);
+}
+
+// tombol no kabur
+let noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", ()=>{
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*300+"px";
+    noBtn.style.top=Math.random()*300+"px";
+});
+
+// hearts animation
+function createHeart(){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="🤍";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
